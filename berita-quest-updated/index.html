@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Berita Quest - Media Pembelajaran Teks Berita</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">📰</span>
+            <span>Berita Quest</span>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="index.html">Beranda</a>
+            <a href="materi.html">Materi</a>
+            <a href="game.html">Arena Game</a>
+            <a href="#pencapaian">Pencapaian</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- BERANDA -->
+        <section class="hero" id="beranda">
+
+            <div class="hero-content">
+
+                <p class="badge">
+                    🎮 BELAJAR SAMBIL BERMAIN
+                </p>
+
+                <h1>
+                    Jadilah <span>Detektif Berita!</span>
+                </h1>
+
+                <p class="hero-description">
+                    Pelajari teks berita, pecahkan tantangan,
+                    kumpulkan XP, dan jadilah detektif berita
+                    yang hebat!
+                </p>
+
+                <a href="materi.html" class="btn-primary">
+                    Mulai Belajar →
+                </a>
+
+            </div>
+
+            <div class="hero-illustration">
+
+                <div class="illustration-card">
+                    <span>🔎</span>
+                    <h3>Misi Pertamamu</h3>
+                    <p>Temukan fakta di balik berita!</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PENCAPAIAN -->
+        <section class="progress-section" id="pencapaian">
+
+            <h2>Perjalanan Belajarmu</h2>
+
+            <div class="progress-grid">
+
+                <div class="progress-card">
+                    <span class="card-icon">⭐</span>
+                    <p>Total XP</p>
+                    <h3>0 XP</h3>
+                </div>
+
+                <div class="progress-card">
+                    <span class="card-icon">🏆</span>
+                    <p>Level Kamu</p>
+                    <h3>Level 1</h3>
+                </div>
+
+                <div class="progress-card">
+                    <span class="card-icon">📚</span>
+                    <p>Modul Selesai</p>
+                    <h3>0 Modul</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MISI PEMBELAJARAN -->
+        <section class="module-section" id="materi">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-label">
+                        MISI PEMBELAJARAN
+                    </p>
+                    <h2>Mulai Petualanganmu!</h2>
+                </div>
+
+                <p>
+                    Satu langkah kecil menuju
+                    detektif berita hebat.
+                </p>
+
+            </div>
+
+            <div class="module-card">
+
+                <div class="module-icon">📖</div>
+
+                <div class="module-info">
+
+                    <span class="module-tag">MODUL 1</span>
+
+                    <h3>Mengenal Teks Berita</h3>
+
+                    <p>
+                        Kenali pengertian, tujuan, fungsi,
+                        dan ciri-ciri teks berita.
+                    </p>
+
+                    <div class="module-progress">
+                        <div class="progress-bar"></div>
+                    </div>
+
+                    <small>
+                        Belum dimulai · Progres 0%
+                    </small>
+
+                </div>
+
+                <a href="modul.html?id=1" class="btn-secondary">
+                    Pelajari →
+                </a>
+
+            </div>
+
+        </section>
+
+       <!-- ARENA GAME -->
+<section class="game-section" id="game">
+
+    <p class="section-label">
+        SAATNYA BERMAIN
+    </p>
+
+    <h2>Siap Mengasah Otak?</h2>
+
+    <p>
+        Selesaikan materi terlebih dahulu
+        untuk membuka tantangan dan
+        permainan edukatif.
+    </p>
+
+    <a href="game.html"
+   class="game-preview"
+   id="arenaGameLink">
+
+    <span>🕵️</span>
+
+    <div>
+        <h3>Arena Game</h3>
+        <p id="arenaGameText">
+            Selesaikan Misi Detektif Fakta
+            untuk membuka Arena Game.
+        </p>
+    </div>
+
+    <span class="lock-icon" id="arenaGameIcon">🔒</span>
+
+</a>
+
+</section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 Berita Quest ·
+            Media Pembelajaran Teks Berita
+        </p>
+    </footer>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const arenaLink = document.getElementById("arenaGameLink");
+    const arenaText = document.getElementById("arenaGameText");
+    const arenaIcon = document.getElementById("arenaGameIcon");
+
+    if (!arenaLink) return;
+
+    let modulSelesai = [];
+
+    try {
+        const data = JSON.parse(
+            localStorage.getItem("beritaQuestProgress") || "[]"
+        );
+
+        if (Array.isArray(data)) {
+            modulSelesai = data;
+        }
+    } catch (error) {
+        console.warn("Progres belum dapat dibaca:", error);
+    }
+
+    const modul1Selesai = modulSelesai.includes(1);
+
+    if (modul1Selesai) {
+        arenaLink.href = "game.html";
+        arenaLink.classList.remove("arena-terkunci");
+        arenaLink.setAttribute("aria-disabled", "false");
+
+        arenaText.textContent =
+            "Mantap! Arena Game sudah terbuka. Pilih misi berikutnya!";
+
+        arenaIcon.textContent = "🎮";
+    } else {
+        arenaLink.href = "modul.html?id=1";
+        arenaLink.classList.add("arena-terkunci");
+        arenaLink.setAttribute("aria-disabled", "false");
+
+        arenaText.textContent =
+            "Selesaikan Misi Detektif Fakta dengan skor minimal 80 XP untuk membuka Arena Game.";
+
+        arenaIcon.textContent = "🔒";
+    }
+});
+</script>
+
+<script src="core.js"></script><script src="dashboard.js"></script></body>
+</html>

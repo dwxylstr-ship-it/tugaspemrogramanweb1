@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisata Indonesia</title>
+<style>
+  body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    color:#222;
+    background:#f3f0f0;
+    line-height:1.6;
+  }
+  header{
+    padding:60px 20px;
+    text-align:center;
+    background:#f2f2f2;
+  }
+  header h1{margin:0 0 10px}
+  main{
+    max-width:900px;
+    margin:auto;
+    padding:40px 20px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+  }
+  .card{
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:20px;
+  }
+  .card h3{margin:0 0 5px}
+  .card small{color:#777}
+  footer{
+    text-align:center;
+    padding:20px;
+    border-top:1px solid #ddd;
+    color:#777;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Wisata Indonesia</h1>
+  <p>Temukan destinasi terbaik di Nusantara.</p>
+</header>
+
+<main>
+  <h2>Destinasi Populer</h2>
+  <div class="grid">
+    <div class="card"> 
+      <h3>Bali</h3>
+      <small>Bali</small>
+      <p>Pantai, sawah terasering, dan budaya yang kaya.</p>
+    </div>
+    <div class="card">
+      <h3>Raja Ampat</h3>
+      <small>Papua Barat Daya</small>
+      <p>Surga bawah laut dengan terumbu karang indah.</p>
+    </div>
+    <div class="card">
+      <h3>Borobudur</h3>
+      <small>Jawa Tengah</small>
+      <p>Candi Buddha terbesar di dunia.</p>
+    </div>
+    <div class="card">
+      <h3>Gunung Bromo</h3>
+      <small>Jawa Timur</small>
+      <p>Pemandangan matahari terbit yang ikonik.</p>
+    </div>
+  </div>
+</main>
+
+<footer>© 2026 Wisata Indonesia</footer>
+
+</body>
+</html>

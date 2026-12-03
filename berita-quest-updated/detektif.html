@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Detektif Fakta - Berita Quest</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">📰</span>
+            <span>Mari Kita Belajar</span>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="index.html">Beranda</a>
+            <a href="materi.html">Materi</a>
+            <a href="game.html" class="active">Arena Game</a>
+            <a href="index.html#pencapaian">Pencapaian</a>
+        </nav>
+    </header>
+
+    <main class="detektif-container">
+
+        <!-- HEADER GAME -->
+        <section class="detektif-header">
+            <span class="detektif-badge">
+                🕵️ MISI DETEKTIF
+            </span>
+
+            <h1>Detektif <span>Fakta!</span></h1>
+
+            <p>
+                Pecahkan lima tantangan tentang
+                teks berita untuk mengumpulkan XP!
+            </p>
+        </section>
+
+        <!-- AREA PERMAINAN -->
+        <section class="detektif-game">
+
+            <!-- STATUS PERMAINAN -->
+            <div class="detektif-topbar">
+                <span id="nomorSoal">
+                    Tantangan 1 dari 5
+                </span>
+
+                <span id="totalXP">
+                    ⭐ 0 XP
+                </span>
+            </div>
+
+            <!-- PROGRESS BAR -->
+            <div class="detektif-progress">
+                <div
+                    class="detektif-progress-fill"
+                    id="gameProgress">
+                </div>
+            </div>
+
+            <!-- PERTANYAAN -->
+            <div class="detektif-question">
+                <span class="detektif-emoji">🔎</span>
+
+                <h2 id="judulMisi">
+                    Misi: Temukan Fakta!
+                </h2>
+
+                <p id="pertanyaan">
+                    Pertanyaan akan muncul di sini.
+                </p>
+            </div>
+
+            <!-- PILIHAN JAWABAN -->
+            <div
+                class="detektif-options"
+                id="pilihanJawaban">
+            </div>
+
+            <!-- PEMBAHASAN -->
+            <div
+                class="detektif-feedback"
+                id="feedback"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+            <!-- TOMBOL -->
+            <button
+                type="button"
+                class="detektif-next"
+                id="tombolLanjut"
+                disabled>
+                Periksa Jawaban →
+            </button>
+
+        </section>
+
+        <!-- HASIL GAME -->
+        <section
+            class="detektif-result"
+            id="hasilGame"
+            hidden>
+
+            <div class="detektif-result-icon">🏆</div>
+
+            <h2>Misi Selesai!</h2>
+
+            <p id="pesanHasil"></p>
+
+            <div class="detektif-score">
+                <strong id="skorAkhir">0</strong>
+                <span>Skor Akhir</span>
+            </div>
+
+            <h3>Pembahasan Jawaban</h3>
+
+            <div id="daftarPembahasan"></div>
+
+            <a href="materi.html"
+               class="detektif-next detektif-result-link">
+                📚 Kembali ke Materi
+            </a>
+
+            <button
+                type="button"
+                class="detektif-restart"
+                id="ulangiGame">
+                🔄 Ulangi Permainan
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            © 2026 Berita Quest ·
+            Media Pembelajaran Teks Berita
+        </p>
+    </footer>
+
+    <script src="core.js"></script>
+    <script src="detektif.js"></script>
+
+</body>
+</html>
